@@ -464,7 +464,8 @@ async function startRecording() {
       micStream = await navigator.mediaDevices.getUserMedia({
         audio: {
           deviceId: $('micDevice').value ? { exact: $('micDevice').value } : undefined,
-          echoCancellation: true, noiseSuppression: true, autoGainControl: true, sampleRate: 48000,
+          // Filtry Chrome są pod rozmowy wideo i psują brzmienie głosu w nagraniu
+          echoCancellation: false, noiseSuppression: false, autoGainControl: false, sampleRate: 48000,
         },
       });
       streams.push(micStream);
